@@ -1,0 +1,23 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ContainerCounterVisual : MonoBehaviour
+{
+    [SerializeField] private ContainerCounter containerCounter;
+    private Animator animator;
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
+    private void Start()
+    {
+        containerCounter.OnAnimate += ContainerCounter_OnAnimate;
+    }
+
+    private void ContainerCounter_OnAnimate(object sender, System.EventArgs e)
+    {
+        animator.SetTrigger("OpenClose");
+    }
+}
+
